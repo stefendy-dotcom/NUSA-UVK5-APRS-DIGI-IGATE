@@ -4,11 +4,11 @@
   "counts": {
     "digi_normal": 32,
     "digi_standalone": 43,
-    "igate_normal": 12,
-    "igate_standalone": 18,
+    "igate_normal": 13,
+    "igate_standalone": 19,
     "esp32_igate": 9,
     "esp32c3_igate": 8,
     "gps_tracker": 4,
-    "total": 126
+    "total": 128
   }
 }
