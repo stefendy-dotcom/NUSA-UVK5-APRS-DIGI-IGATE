@@ -1,5 +1,13 @@
 # Changelog
 
+## [REV1AB-RX2 · WIDE1-1 Fix](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx2) — 2026-12-19
+
+- Enabled WIDE1 and WIDE2 aliases together in settings load/save, mode/path changes and Standalone entry.
+- Retained RX1's decoder, 160-byte RX limit, 169-byte TX queue, duplicate suppression, path handling, RF settings and EEPROM layout.
+- Each variant passed 397 recovered WIDE1 cases, 274 byte-identical WIDE2 cases, and settings/persistence tests in emulation.
+- The operator reported successful hardware testing. Released the exact test binaries without further changes.
+- [Test results, installation and rollback](./REV1AB-RX2/README.md).
+
 ## [REV1AB-RX1 TEST](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) — 2026-12-18
 
 - Updated Normal and Standalone for REV1AB-compatible UV-K5 V1 digipeaters.

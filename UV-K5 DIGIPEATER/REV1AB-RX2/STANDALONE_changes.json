@@ -1,0 +1,63 @@
+{
+  "variant": "STANDALONE",
+  "source_sha256": "342a49ffc05a3e3dca7521f8390bbff84886e61c2a340a45e7330e9c6df8f84c",
+  "rx2_sha256": "96d31061cf841f5bd833d407dfbdabcc0b3e0605e16de0515276066475973cb3",
+  "packed_bytes": 53694,
+  "identifier": "NUSA 1ABRX2S",
+  "changes": [
+    {
+      "raw_offset": "0x1d22",
+      "before": "0823",
+      "after": "0c23",
+      "reason": "serialize existing settings with both aliases"
+    },
+    {
+      "raw_offset": "0x5840",
+      "before": "f73a",
+      "after": "f33a",
+      "reason": "empty record: keep initial mode OFF"
+    },
+    {
+      "raw_offset": "0x593e",
+      "before": "0820",
+      "after": "0c20",
+      "reason": "load existing record: enable both aliases"
+    },
+    {
+      "raw_offset": "0x6c20",
+      "before": "043a",
+      "after": "0c22",
+      "reason": "mode handler: set WIDE1 + WIDE2 mask"
+    },
+    {
+      "raw_offset": "0x6c32",
+      "before": "0823",
+      "after": "0c23",
+      "reason": "path handler: set both WIDE bits"
+    },
+    {
+      "raw_offset": "0x9790",
+      "before": "0923",
+      "after": "0d23",
+      "reason": "standalone DIGI entry: n-N with both aliases"
+    },
+    {
+      "raw_offset": "0xd1a2",
+      "before": "08",
+      "after": "0c",
+      "reason": "initialized flags, mode still OFF"
+    },
+    {
+      "raw_offset": "0xbc69",
+      "before": "4e5553412031414252583153",
+      "after": "4e5553412031414252583253",
+      "reason": "firmware identifier"
+    },
+    {
+      "raw_offset": "0xcaa2",
+      "before": "4e5553412031414252583153",
+      "after": "4e5553412031414252583253",
+      "reason": "firmware identifier"
+    }
+  ]
+}

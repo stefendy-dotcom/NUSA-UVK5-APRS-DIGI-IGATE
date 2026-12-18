@@ -1,0 +1,104 @@
+name: Publish NUSA UV-K5 V1 DIGI REV1AB-RX2
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-rev1ab-rx2.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: publish-rev1ab-rx2
+
+env:
+  TAG: rev1ab-rx2
+  DIGI: UV-K5 DIGIPEATER
+  NORMAL: NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_NORMAL_TEST.packed.bin
+  STANDALONE: NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_STANDALONE_TEST.packed.bin
+  ARCHIVE: NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1.zip
+
+jobs:
+  release:
+    if: github.repository == 'stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify RX2 and original RX1 rollback firmware
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$DIGI"
+          printf '%s  %s\n' \
+            bc7b0e9c3b0e33b115489720d0b0380f0d120fdd1f184fb5987916b5d090c24a "firmware/$NORMAL" \
+            96d31061cf841f5bd833d407dfbdabcc0b3e0605e16de0515276066475973cb3 "firmware/$STANDALONE" \
+            4aadf39efd0445afb35c9018aa676dc2aa73e2aa6ad2f78355dcdb5520e25ae1 firmware/NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin \
+            342a49ffc05a3e3dca7521f8390bbff84886e61c2a340a45e7330e9c6df8f84c firmware/NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin | sha256sum -c -
+          python3 REV1AB-RX2/tools/build_rx2.py firmware "$RUNNER_TEMP/rebuilt"
+          for file in "$NORMAL" "$STANDALONE"; do
+            cmp "firmware/$file" "$RUNNER_TEMP/rebuilt/$file"
+          done
+          for file in NORMAL_changes.json STANDALONE_changes.json; do
+            cmp "REV1AB-RX2/$file" "$RUNNER_TEMP/rebuilt/$file"
+          done
+
+      - name: Package verified binaries, RX1 rollback, source patch, tests and release guide
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TZ=UTC LC_ALL=C
+          OUT="$RUNNER_TEMP/assets"
+          KIT="$RUNNER_TEMP/kit"
+          mkdir -p "$OUT" "$KIT"/{fw,base,tools}
+          cp "$DIGI/firmware/$NORMAL" "$DIGI/firmware/$STANDALONE" "$OUT/"
+          cp "$OUT/$NORMAL" "$OUT/$STANDALONE" "$KIT/fw/"
+          cp "$DIGI"/firmware/NUSA_UVK5_V1_DIGI_REV1AB_RX1_{NORMAL,STANDALONE}_TEST.packed.bin "$KIT/base/"
+          cp "$DIGI"/REV1AB-RX2/{NORMAL_changes.json,STANDALONE_changes.json} "$KIT/fw/"
+          cp "$DIGI"/REV1AB-RX2/tools/*.py "$KIT/tools/"
+          cp LICENSE "$DIGI/NOTICE" "$DIGI"/REV1AB-RX2/{README.md,BACA_DULU.txt,path_tests.csv,result.log} "$KIT/"
+          cd "$KIT"
+          sha256sum LICENSE NOTICE README.md BACA_DULU.txt path_tests.csv result.log fw/* base/* tools/* > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          chmod 644 LICENSE NOTICE README.md BACA_DULU.txt path_tests.csv result.log SHA256SUMS.txt fw/* base/* tools/*
+          touch -t 202612190000.00 LICENSE NOTICE README.md BACA_DULU.txt path_tests.csv result.log SHA256SUMS.txt fw/* base/* tools/*
+          zip -q -X -9 "$OUT/$ARCHIVE" README.md BACA_DULU.txt LICENSE NOTICE SHA256SUMS.txt result.log path_tests.csv fw/* base/* tools/*
+          unzip -tq "$OUT/$ARCHIVE"
+          cd "$OUT"
+          sha256sum "$NORMAL" "$STANDALONE" "$ARCHIVE" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Authenticate the NUSA release bot
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.NUSA_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NUSA_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Publish the verified commit as Latest and check asset hashes
+        shell: bash
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+        run: |
+          set -euo pipefail
+          NOTES="$GITHUB_WORKSPACE/$DIGI/REV1AB-RX2/README.md"
+          cd "$RUNNER_TEMP/assets"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" "$NORMAL" "$STANDALONE" "$ARCHIVE" SHA256SUMS.txt \
+              --target "$GITHUB_SHA" --latest=true \
+              --title "NUSA UV-K5 V1 DIGI REV1AB-RX2 — WIDE1-1 Fix · Normal & Standalone" \
+              --notes-file "$NOTES"
+          fi
+          gh api "repos/$GH_REPO/releases/tags/$TAG" > "$RUNNER_TEMP/release.json"
+          for file in "$NORMAL" "$STANDALONE" "$ARCHIVE" SHA256SUMS.txt; do
+            digest=$(sha256sum "$file" | cut -d' ' -f1)
+            jq -e --arg file "$file" --arg digest "sha256:$digest" \
+              'any(.assets[]; .name == $file and .state == "uploaded" and .digest == $digest)' \
+              "$RUNNER_TEMP/release.json"
+          done
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = "$TAG"

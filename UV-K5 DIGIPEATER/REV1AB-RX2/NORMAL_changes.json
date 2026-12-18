@@ -1,0 +1,57 @@
+{
+  "variant": "NORMAL",
+  "source_sha256": "4aadf39efd0445afb35c9018aa676dc2aa73e2aa6ad2f78355dcdb5520e25ae1",
+  "rx2_sha256": "bc7b0e9c3b0e33b115489720d0b0380f0d120fdd1f184fb5987916b5d090c24a",
+  "packed_bytes": 61426,
+  "identifier": "NUSA 1ABRX2N",
+  "changes": [
+    {
+      "raw_offset": "0x2198",
+      "before": "043a",
+      "after": "0c22",
+      "reason": "DgPeat menu: set WIDE1 + WIDE2 mask"
+    },
+    {
+      "raw_offset": "0x21aa",
+      "before": "0823",
+      "after": "0c23",
+      "reason": "path settings: set both WIDE bits"
+    },
+    {
+      "raw_offset": "0x895e",
+      "before": "f73b",
+      "after": "f33b",
+      "reason": "empty record: 0xff - 0xf3 = 0x0c, still OFF"
+    },
+    {
+      "raw_offset": "0x8b0a",
+      "before": "0821",
+      "after": "0c21",
+      "reason": "load existing record: enable both aliases"
+    },
+    {
+      "raw_offset": "0x92a6",
+      "before": "0823",
+      "after": "0c23",
+      "reason": "serialize existing settings with both aliases"
+    },
+    {
+      "raw_offset": "0xefd2",
+      "before": "08",
+      "after": "0c",
+      "reason": "initialized flags, mode still OFF"
+    },
+    {
+      "raw_offset": "0xd86e",
+      "before": "4e555341203141425258314e",
+      "after": "4e555341203141425258324e",
+      "reason": "firmware identifier"
+    },
+    {
+      "raw_offset": "0xde4a",
+      "before": "4e555341203141425258314e",
+      "after": "4e555341203141425258324e",
+      "reason": "firmware identifier"
+    }
+  ]
+}

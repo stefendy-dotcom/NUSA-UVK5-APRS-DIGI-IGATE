@@ -1,12 +1,18 @@
 # NUSA UV-K5 APRS Digipeater
 
-## [REV1AB-RX1 TEST · UV-K5 V1 DIGI](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) — 18 December 2026
+## [REV1AB-RX2 · WIDE1-1 Fix](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx2) — 19 December 2026
 
-[NORMAL](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin) · [STANDALONE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin) · [ZIP](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_TEST.zip) · [SHA-256](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/SHA256SUMS.txt)
+[NORMAL](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_NORMAL_TEST.packed.bin) · [STANDALONE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_STANDALONE_TEST.packed.bin) · [ZIP](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1.zip) · [SHA-256](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/SHA256SUMS.txt)
 
-Choose **Normal** for manual DIGI entry or **Standalone** to start in DIGI automatically. Use only on REV1AB-compatible V1 digipeaters. V3 and iGATE use different files.
+Choose **Normal** for manual DIGI entry or **Standalone** for automatic startup. Use only on REV1AB-compatible V1 digipeaters. V3 and iGATE use different images.
 
-RX1 raises the AX.25 input limit from 92 to 160 bytes before FCS. Both variants matched 2,221 Dire Wolf events versus 1,766 for the baseline in ARM emulation using the same demodulated bits. Hardware and Radtel testing are pending. Read the [test method, installation and rollback guide](./REV1AB-RX1/README.md).
+RX2 enables WIDE1-1 alongside WIDE2-1 and WIDE2-2, including in settings load/save and Standalone startup. It retains RX1's 160-byte AX.25 receive limit. The operator reported successful radio testing. The RX2 bitstreams and configuration were verified in ARM emulation on both variants. Read the [installation, verification and rollback guide](./REV1AB-RX2/README.md).
+
+- [RX1 rollback, decoder test history and limitations](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1)
+
+> Historical descriptions of WIDE2-only mode below apply to earlier firmware. RX2 enables WIDE1-1 and WIDE2 together.
+
+---
 
 ## Original REV1AB · rollback images
 

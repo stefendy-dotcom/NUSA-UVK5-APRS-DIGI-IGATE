@@ -2,12 +2,12 @@
 
 Official NUSA UV-K5 APRS DIGI firmware binaries.
 
-## [REV1AB-RX1 TEST](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) · UV-K5 V1 DIGI only
+## [REV1AB-RX2](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx2) · UV-K5 V1 DIGI only
 
-- [NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin) — Manual DIGI entry
-- [NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin) — Automatic DIGI startup
+- [NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_NORMAL_TEST.packed.bin](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_NORMAL_TEST.packed.bin) — Manual DIGI entry
+- [NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_STANDALONE_TEST.packed.bin](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_STANDALONE_TEST.packed.bin) — Automatic DIGI startup
 
-Read the [installation guide, decoder tests and limitations](../REV1AB-RX1/README.md) before flashing. RF testing is pending. The original [REV1AB images](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab) are available for rollback. [REV1AG](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ag) uses a separate AGC configuration.
+WIDE1-1 and WIDE2 paths are enabled together. The operator reported RX2 working on a radio. Both files retain their tested filenames. Read the [installation guide and test results](../REV1AB-RX2/README.md). [RX1](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) and the original [REV1AB images](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab) remain available for rollback. [REV1AG](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ag) uses a separate AGC configuration.
 
 ## Historical REV1U
 

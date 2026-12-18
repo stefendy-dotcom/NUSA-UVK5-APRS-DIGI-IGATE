@@ -19,15 +19,15 @@
 
 APRS projects for the **Quansheng UV-K5 / UV-5K**, developed by **YF9UAG, Indonesia**.
 
-## Latest release — [UV-K5 V1 DIGI REV1AB-RX1](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) · 18 December 2026
+## Latest release — [UV-K5 V1 DIGI REV1AB-RX2 · WIDE1-1 Fix](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx2) · 19 December 2026
 
-**Firmware uji khusus DIGI V1.** Pilih **Normal** untuk HT harian atau **Standalone** agar DIGI langsung aktif ketika radio dinyalakan. [Penjelasan dan hasil uji](./UV-K5%20DIGIPEATER/REV1AB-RX1/README.md)
+Khusus DIGI V1 yang kompatibel dengan REV1AB-RX1. WIDE1-1, WIDE2-1 dan WIDE2-2 kini aktif bersama. Pengguna melaporkan RX2 sudah berfungsi baik pada radio. Pilih **Normal** untuk HT harian atau **Standalone** agar DIGI langsung aktif saat dinyalakan.
 
-[NORMAL](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin) · [STANDALONE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin) · [ZIP](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_TEST.zip) · [SHA-256](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/SHA256SUMS.txt)
+[NORMAL](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_NORMAL_TEST.packed.bin) · [STANDALONE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_STANDALONE_TEST.packed.bin) · [ZIP](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1.zip) · [SHA-256](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/SHA256SUMS.txt)
 
-**Test firmware for REV1AB-compatible V1 digipeaters.** RX1 accepts AX.25 frames up to 160 bytes before FCS, up from 92. On the same demodulated test bits, each variant matched 2,221 Dire Wolf events, up from 1,766. Hardware and Radtel RF testing are pending.
+**RX2** fixes WIDE1-1 forwarding in the settings code while retaining RX1's 160-byte AX.25 decoder. [Release notes, installation and test results](./UV-K5%20DIGIPEATER/REV1AB-RX2/README.md). The same two tested firmware files retain their `TEST` filenames.
 
-Other builds remain available separately, including [V3 LABS DIGI REV1M](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/uvk5-v3-f4hwn-labs-nusa-digi-rev1m), [V1 REV1AG with AGC changes](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ag) and [original REV1AB DIGI and iGATE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab).
+Other builds remain available separately, including [V1 RX1 rollback](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1), [V3 LABS DIGI REV1M](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/uvk5-v3-f4hwn-labs-nusa-digi-rev1m), [V1 REV1AG with AGC changes](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ag) and [original REV1AB DIGI and iGATE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab).
 
 ## REV1AB baseline — 29 September 2026
 
@@ -57,7 +57,7 @@ The **[UV-K5 GPS APRS TRACKER](./UV-K5%20GPS%20APRS%20TRACKER/)** turns a **UV-K
 
 | Project | Hardware | Purpose | Current version | Documentation |
 |---|---|---|---|---|
-| **UV-K5 DIGIPEATER** | UV-K5 V1 | Standalone APRS RF digipeater | **REV1AB-RX1 TEST · Normal / Standalone** | **[Open DIGIPEATER](./UV-K5%20DIGIPEATER/)** |
+| **UV-K5 DIGIPEATER** | UV-K5 V1 | Standalone APRS RF digipeater | **REV1AB-RX2 · Normal / Standalone** | **[Open DIGIPEATER](./UV-K5%20DIGIPEATER/)** |
 | **UV-K5 iGATE** | UV-K5 + ESP32 | RF ↔ APRS-IS gateway | **Normal REV1AB / Standalone REV1AB** | **[Open iGATE](./UV-K5%20IGATE/)** |
 | **UV-K5 TNC KISS** | UV-K5 V1 + UART host | Standard serial KISS Bell 202 / AX.25 TNC | **REV1A Experimental — Untested** | **[Open TNC KISS](./UV-K5%20TNC%20KISS/)** |
 | **UV-K5 GPS APRS TRACKER** | UV-K5/K6 V1 + external UART GPS, **no ESP32** | Standalone GNSS APRS tracker (SmartBeaconing / interval) | **REV1D — Stationary 1-min beacon RF→IS field-tested** | **[Open GPS TRACKER](./UV-K5%20GPS%20APRS%20TRACKER/)** |
@@ -75,7 +75,7 @@ Main features:
 - Normal and Standalone variants
 - Position beacon
 - TOCALL: `APZUAG`
-- **REV1AB-RX1 TEST** retains the REV1AB PATH FULL fix and increases the AX.25 receive limit to 160 bytes before FCS.
+- **REV1AB-RX2** retains the REV1AB PATH FULL fix and 160-byte AX.25 receive limit from RX1 while enabling WIDE1-1 and WIDE2 paths together.
 
 **Documentation and firmware:**
 
@@ -83,7 +83,7 @@ Main features:
 
 **Release:**
 
-### [Download V1 DIGI REV1AB-RX1 TEST · Normal and Standalone](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1)
+### [Download V1 DIGI REV1AB-RX2 · Normal and Standalone](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx2)
 
 ---
 
@@ -293,7 +293,8 @@ There is **no proprietary NUSA iGATE UART header**, no autonomous DIGI, no iGate
 
 ## Releases
 
-- [UV-K5 V1 DIGI REV1AB-RX1 TEST](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) — Normal and Standalone
+- [UV-K5 V1 DIGI REV1AB-RX2](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx2) — latest, WIDE1-1 fix, Normal and Standalone
+- [UV-K5 V1 DIGI REV1AB-RX1](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) — previous decoder release and rollback
 - **Experimental / community test — TNC KISS REV1A:** [tnc-kiss-rev1a](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/tnc-kiss-rev1a)
 - **REV1AB baseline (DIGI + iGATE, Normal + Standalone)** [rev1ab](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab)
 - **Superseded — REV1U:** [rev1u](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1u)

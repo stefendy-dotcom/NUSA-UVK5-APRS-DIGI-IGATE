@@ -1,0 +1,19 @@
+NORMAL bc7b0e9c3b0e33b115489720d0b0380f0d120fdd1f184fb5987916b5d090c24a
+N reset data, BSS, stack OK, first task SP 0x20003ee8
+N settings: 256 first-byte values, save/reload, RX1 rollback, mode and alias handlers PASS
+N 136 before/after path checks, RX, FCS, path, queue and generated TX bits PASS
+N WIDE1 loop, self, bad PID, bad FCS, truncated, duplicate across paths, different info, expiry PASS
+N paired lengths {'WIDE1_fixed': 397, 'over_limit': 10, 'WIDE2_identical': 274} PASS
+N 96 WIDE1 alignment and polarity tests PASS
+N WIDE1-1, WIDE2-1/2, full path, directed, self, OFF, echo, duplicate, TX 169 B OK
+N alignment/polarity/stuffing 300, recovery after invalid data 150, incomplete 150 OK
+STANDALONE 96d31061cf841f5bd833d407dfbdabcc0b3e0605e16de0515276066475973cb3
+S reset data, BSS, stack OK, first task SP 0x20003e60
+S settings: 256 first-byte values, save/reload, RX1 rollback, mode and alias handlers PASS
+S 170 before/after path checks, RX, FCS, path, queue and generated TX bits PASS
+S WIDE1 loop, self, bad PID, bad FCS, truncated, duplicate across paths, different info, expiry PASS
+S paired lengths {'WIDE1_fixed': 397, 'over_limit': 10, 'WIDE2_identical': 274} PASS
+S 96 WIDE1 alignment and polarity tests PASS
+S WIDE1-1, WIDE2-1/2, full path, directed, self, OFF, echo, duplicate, TX 169 B OK
+S alignment/polarity/stuffing 300, recovery after invalid data 150, incomplete 150 OK
+PASS. Emulated ARM code with synthetic EEPROM records and HDLC frames. No RF transmissions.

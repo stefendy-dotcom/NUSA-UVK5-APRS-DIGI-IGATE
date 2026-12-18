@@ -1,12 +1,18 @@
 # NUSA UV-K5 APRS Digipeater — Bahasa Indonesia
 
-## [REV1AB-RX1 TEST · UV-K5 V1 DIGI](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) — 18 Desember 2026
+## [REV1AB-RX2 · Perbaikan WIDE1-1](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx2) — 19 Desember 2026
 
-[NORMAL](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin) · [STANDALONE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin) · [ZIP](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_TEST.zip) · [SHA-256](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/SHA256SUMS.txt)
+[NORMAL](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_NORMAL_TEST.packed.bin) · [STANDALONE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_STANDALONE_TEST.packed.bin) · [ZIP](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1.zip) · [SHA-256](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx2/SHA256SUMS.txt)
 
-Pilih **Normal** untuk HT yang juga dipakai berkomunikasi atau **Standalone** agar DIGI otomatis aktif saat radio menyala. Firmware uji ini khusus papan V1 yang sesuai dengan DIGI REV1AB. V3 dan iGATE memakai berkas lain.
+Pilih **Normal** untuk HT biasa atau **Standalone** agar DIGI otomatis aktif. Khusus UV-K5 V1 DIGI yang sesuai dengan REV1AB-RX1. V3 dan iGATE menggunakan firmware lain.
 
-Batas penerimaan AX.25 naik dari 92 menjadi 160 byte sebelum FCS. Dalam emulator ARM dengan masukan bit yang sama, kedua varian cocok dengan 2.221 frame Dire Wolf. REV1AB asli menerima 1.766 frame. Penerimaan RF dan beacon Radtel masih perlu diuji. Baca [cara memasang, hasil uji, dan cara kembali ke REV1AB](./REV1AB-RX1/README.md).
+RX2 memperbaiki WIDE1-1 agar aktif bersama WIDE2-1 dan WIDE2-2, termasuk saat konfigurasi dimuat ulang dan Standalone mulai bekerja. Batas RX AX.25 tetap 160 byte sebelum FCS. Pengguna melaporkan pengujian radio berhasil. Baca [penjelasan, cara memasang, hasil uji dan panduan pemulihan](./REV1AB-RX2/README.md).
+
+- [Rollback RX1, riwayat pengujian dekoder dan batas hasil uji](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1)
+
+> Uraian WIDE2-only di bagian riwayat berlaku untuk firmware terdahulu. RX2 mendukung WIDE1-1 dan WIDE2 bersamaan.
+
+---
 
 ## REV1AB asli untuk pemulihan
 

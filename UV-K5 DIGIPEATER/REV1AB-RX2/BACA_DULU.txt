@@ -1,0 +1,77 @@
+NUSA UV-K5 V1 DIGI REV1AB-RX2 WIDE1-1 • 19 Desember 2026
+Firmware uji untuk Quansheng UV-K5 papan V1 yang memakai DIGI REV1AB-RX1.
+V3, iGATE dan model lain memakai firmware berbeda.
+
+PILIH SATU BERKAS DALAM FOLDER fw
+
+NORMAL      NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_NORMAL_TEST.packed.bin
+            ID NUSA 1ABRX2N. HT harian dengan DIGI manual.
+STANDALONE  NUSA_UVK5_V1_DIGI_REV1AB_RX2_WIDE1_STANDALONE_TEST.packed.bin
+            ID NUSA 1ABRX2S. Untuk digipeater khusus.
+
+1. Pastikan model dan varian sesuai. Simpan cadangan EEPROM, konfigurasi dan kalibrasi.
+2. Gunakan kabel yang stabil dan baterai cukup. Ekstrak ZIP dan flash satu berkas
+   .packed.bin RX2 di folder fw dengan prosedur yang sama seperti RX1.
+3. Periksa DgCall, DgSSID dan APRFq. Pilih DgPeat = n-N pada NORMAL.
+   STANDALONE mengaktifkan mode DIGI secara otomatis. Tidak perlu memilih
+   antara WIDE1 dan WIDE2. Tidak perlu reset pabrik untuk memuat setelan lama.
+4. Uji dengan sumber berbeda dari callsign-SSID digipeater. Ubah isi komentar
+   pada setiap paket uji agar filter duplikat tidak menahan percobaan berikutnya.
+   Pantau pancaran ulang dengan penerima kedua. Ulangi setelah radio dinyalakan
+   kembali. Gunakan kanal dan daya sesuai ketentuan stasiun Anda.
+5. Untuk kembali ke RX1, gunakan berkas varian yang sama di folder base.
+   Berkas ini tidak mencakup EEPROM atau kalibrasi radio Anda.
+
+CONTOH PATH DENGAN DIGIPEATER YF9UAG-3
+
+Path masuk              Path hasil
+WIDE1-1                 YF9UAG-3*
+WIDE1-1,WIDE2-1         YF9UAG-3*,WIDE2-1
+WIDE1-1,WIDE2-2         YF9UAG-3*,WIDE2-2
+WIDE2-1                 YF9UAG-3*
+WIDE2-2                 YF9UAG-3*,WIDE2-1
+
+PENYEBAB DAN PERBAIKAN
+
+RX1 memiliki kode pemroses WIDE1-1. Saat konfigurasi dibaca, disimpan atau
+diatur lewat menu, RX1 memaksa bit WIDE2 saja. Jalur masuk DIGI khusus
+STANDALONE juga memaksa nilai tersebut. Pada mode n-N nilai efektifnya 0x09.
+Uji awal RX1 menyetel 0x0D langsung di RAM sehingga tidak mendeteksi masalah ini.
+Angka dekode sebelumnya tidak membuktikan fungsi penerusan WIDE1-1 di radio.
+
+RX2 mengaktifkan bit WIDE1 dan WIDE2 bersama dalam pengaturan yang dipakai
+firmware. Nilai n-N menjadi 0x0D. RX2 memakai format EEPROM dan panjang biner
+yang sama, menjaga pilihan OFF atau echo pada NORMAL dan mempertahankan logika
+WIDE2, batas RX 160 byte sebelum FCS, antrean TX, pemeriksaan FCS, serta
+penolakan duplikat. Tidak ada perubahan modem, register RF atau daya pancar.
+Perubahan diterapkan pada biner RX1 yang dikunci dengan SHA-256.
+Daftar perubahan tersedia dalam fw/*_changes.json.
+
+BUKTI DAN BATAS UJI
+
+Pengujian memakai emulator ARM Unicorn dengan potongan kode konfigurasi,
+dekoder, pembentuk path, antrean dan pembentuk bit TX dari biner masing-masing.
+Masukan berupa rekaman konfigurasi sintetis 8 byte dan frame HDLC sintetis.
+Pengujian berhenti sebelum akses EEPROM fisik dan pemancaran RF. Uji ini
+belum menggantikan pengujian langsung di radio. TNC Test CD tidak diputar ulang.
+
+Per varian, uji panjang frame membandingkan RX1 dan RX2. Ada 397 contoh
+WIDE1-1 tunggal dan gabungan yang semula dilewati lalu diteruskan dengan
+path sesuai harapan. Sebanyak 274 hasil WIDE2 identik dengan RX1. Sepuluh
+contoh di atas batas 160 byte ditolak. Uji terpisah memeriksa 256 nilai byte
+pengaturan pertama, penyimpanan dan pemuatan ulang, mode, callsign sendiri,
+duplikat, FCS salah dan paket terpotong. Lihat result.log serta path_tests.csv.
+Di CSV, SKIP berarti tidak ada antrean TX. PASS berarti hasil cocok dengan
+perilaku yang diuji, termasuk reproduksi masalah lama pada RX1.
+
+REPRODUKSI DARI DIREKTORI HASIL EKSTRAKSI
+
+Pembuatan ulang biner memakai Python 3 tanpa pustaka tambahan.
+python3 tools/build_rx2.py base rebuilt
+
+Untuk menjalankan uji, pasang unicorn==2.1.4 pada lingkungan Python 3.10+
+dan jalankan perintah berikut tanpa opsi -O. Skrip menulis ulang path_tests.csv.
+python3 tools/test_rx2.py
+
+SHA256SUMS.txt berisi checksum isi paket selain daftar checksum itu sendiri.
+Skrip hanya bekerja pada berkas lokal. Tidak ada sambungan ke radio.
