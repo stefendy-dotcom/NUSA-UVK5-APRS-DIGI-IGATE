@@ -1,8 +1,16 @@
 # NUSA UV-K5 APRS Digipeater — Bahasa Indonesia
 
-## Terbaru: REV1AB Normal / REV1AB Standalone
+## [REV1AB-RX1 TEST · UV-K5 V1 DIGI](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) — 18 Desember 2026
 
-REV1AB adalah keluarga firmware DIGI terbaru. Perbaikan **PATH FULL** sudah dibuktikan di RF nyata menggunakan build diagnostic REV1Z sebelum teks diagnostic dibuang.
+[NORMAL](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin) · [STANDALONE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin) · [ZIP](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_TEST.zip) · [SHA-256](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/SHA256SUMS.txt)
+
+Pilih **Normal** untuk HT yang juga dipakai berkomunikasi atau **Standalone** agar DIGI otomatis aktif saat radio menyala. Firmware uji ini khusus papan V1 yang sesuai dengan DIGI REV1AB. V3 dan iGATE memakai berkas lain.
+
+Batas penerimaan AX.25 naik dari 92 menjadi 160 byte sebelum FCS. Dalam emulator ARM dengan masukan bit yang sama, kedua varian cocok dengan 2.221 frame Dire Wolf. REV1AB asli menerima 1.766 frame. Penerimaan RF dan beacon Radtel masih perlu diuji. Baca [cara memasang, hasil uji, dan cara kembali ke REV1AB](./REV1AB-RX1/README.md).
+
+## REV1AB asli untuk pemulihan
+
+Perbaikan **PATH FULL** sudah dibuktikan di RF nyata menggunakan build diagnostic REV1Z sebelum teks diagnostic dibuang.
 
 Firmware:
 
@@ -29,7 +37,7 @@ SHA256 Normal: `0b0611bb6bdbd5f07f12e5b51c4ad438b190e526edc790e717ecef97a9196afe
 
 SHA256 Standalone: `7cec5d4422556113032eb34e1f86d338b0b0a5ccb6e31bf53ef74ebfa887879a`
 
-## Terbaru khusus Standalone: REV1H
+## Riwayat Standalone REV1H
 
 **REV1G Normal tetap menjadi baseline RF yang sudah field-tested. REV1H hanya merevisi versi Standalone.**
 
@@ -90,7 +98,7 @@ d567603ced9ef646109e2049218ab65d71028ec7572b09f33d12ca27e87e47b2
 
 Firmware APRS digipeater untuk **Quansheng UV-K5**.
 
-Firmware terbaru tersedia dalam dua varian:
+REV1U tersedia dalam dua varian berikut.
 
 1. **REV1U Normal**
 2. **REV1U Standalone Digipeater**

@@ -1,8 +1,16 @@
 # NUSA UV-K5 APRS Digipeater
 
-# Latest: REV1AB Normal / REV1AB Standalone
+## [REV1AB-RX1 TEST · UV-K5 V1 DIGI](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) — 18 December 2026
 
-> **REV1AB is the current DIGI family. The PATH FULL forwarding fix was proven on real RF in the REV1Z diagnostic build before diagnostics were removed.**
+[NORMAL](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin) · [STANDALONE](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin) · [ZIP](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_TEST.zip) · [SHA-256](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/SHA256SUMS.txt)
+
+Choose **Normal** for manual DIGI entry or **Standalone** to start in DIGI automatically. Use only on REV1AB-compatible V1 digipeaters. V3 and iGATE use different files.
+
+RX1 raises the AX.25 input limit from 92 to 160 bytes before FCS. Both variants matched 2,221 Dire Wolf events versus 1,766 for the baseline in ARM emulation using the same demodulated bits. Hardware and Radtel testing are pending. Read the [test method, installation and rollback guide](./REV1AB-RX1/README.md).
+
+## Original REV1AB · rollback images
+
+The PATH FULL forwarding fix was proven on real RF in the REV1Z diagnostic build before diagnostics were removed.
 
 Firmware:
 
@@ -43,7 +51,7 @@ REV1AB Standalone SHA256: `7cec5d4422556113032eb34e1f86d338b0b0a5ccb6e31bf53ef74
 
 ## Persistence Fix1 — 23 September 2026
 
-The current REV1G Normal and REV1H Standalone binaries include the field-tested power-cycle persistence fix:
+The REV1G Normal and REV1H Standalone binaries include the field-tested power-cycle persistence fix:
 
 - APRS configuration is read using two 8-byte EEPROM pages.
 - Saved coordinates include an integrity check while remaining compatible with legacy coordinate data.
@@ -60,7 +68,7 @@ See **[Persistence Fix1 details](../PERSISTENCE_FIX1.md)**.
 
 Custom APRS digipeater firmware for the **Quansheng UV-K5**, developed and field-tested for Bell 202 / AX.25 APRS operation.
 
-Current firmware choices are:
+The original REV1AB choices were:
 
 1. **REV1AB — Normal APRS Digipeater**
 2. **REV1AB Standalone — Dedicated Autostart APRS Digipeater**
@@ -98,7 +106,7 @@ firmware/
 ├── NUSA_UVK5_APRS_DIGI_REV1G.packed.bin
 └── NUSA_UVK5_APRS_DIGI_REV1H_STANDALONE.packed.bin
 
-Current APZUAG beacon builds:
+APZUAG beacon builds:
 
 ```text
 REV1G SHA256       : 51b89ff9bb9bdbf141b44f0ffc362a2e0cd9007d4ece376c5d863209a3befa5f

@@ -1,0 +1,3 @@
+Synthetic WAV SHA-256 02af0a8bd476c20c8f792e6e38445c127df07cc84031078f240326651a5f2021
+Expected 518 Dire Wolf 518 byte exact 518
+PASS: 514 queued frames + 4 max-length trials. No RF output.

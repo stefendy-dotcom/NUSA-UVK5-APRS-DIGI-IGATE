@@ -2,10 +2,17 @@
 
 Official NUSA UV-K5 APRS DIGI firmware binaries.
 
-## Current
+## [REV1AB-RX1 TEST](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) · UV-K5 V1 DIGI only
 
-- `NUSA_UVK5_APRS_DIGI_REV1U_NORMAL.packed.bin` — Normal, current field-tested release.
-- `NUSA_UVK5_APRS_DIGI_REV1U_STANDALONE.packed.bin` — Standalone, current field-tested release.
+- [NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_NORMAL_TEST.packed.bin) — Manual DIGI entry
+- [NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/download/rev1ab-rx1/NUSA_UVK5_V1_DIGI_REV1AB_RX1_STANDALONE_TEST.packed.bin) — Automatic DIGI startup
+
+Read the [installation guide, decoder tests and limitations](../REV1AB-RX1/README.md) before flashing. RF testing is pending. The original [REV1AB images](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab) are available for rollback. [REV1AG](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ag) uses a separate AGC configuration.
+
+## Historical REV1U
+
+- `NUSA_UVK5_APRS_DIGI_REV1U_NORMAL.packed.bin` — Normal, historical release.
+- `NUSA_UVK5_APRS_DIGI_REV1U_STANDALONE.packed.bin` — Standalone, historical release.
 
 REV1U keeps Persistence Fix1 and adds field-tested multi-device RX improvements (aggregated BK4819 RX fragments, 480-byte RX buffer, decode after about 120 ms FSK inactivity), corrected LED behavior (standby OFF, RX green, TX red), and NUSA boot branding.
 

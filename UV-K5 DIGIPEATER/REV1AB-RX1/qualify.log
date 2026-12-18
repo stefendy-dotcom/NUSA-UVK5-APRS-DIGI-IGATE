@@ -1,0 +1,9 @@
+N reset data, BSS, stack OK, first task SP 0x20003ee8
+N WIDE1-1, WIDE2-1/2, full path, directed, self, OFF, echo, duplicate, TX 169 B OK
+N alignment/polarity/stuffing 300, recovery after invalid data 150, incomplete 150 OK
+N 240-byte padded input, preserved, recovered, queued, new queued 1766 455 514 86
+S reset data, BSS, stack OK, first task SP 0x20003e60
+S WIDE1-1, WIDE2-1/2, full path, directed, self, OFF, echo, duplicate, TX 169 B OK
+S alignment/polarity/stuffing 300, recovery after invalid data 150, incomplete 150 OK
+S 240-byte padded input, preserved, recovered, queued, new queued 1766 455 514 86
+PASS

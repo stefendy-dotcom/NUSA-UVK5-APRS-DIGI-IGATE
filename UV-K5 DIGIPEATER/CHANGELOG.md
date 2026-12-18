@@ -1,5 +1,12 @@
 # Changelog
 
+## [REV1AB-RX1 TEST](https://github.com/stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE/releases/tag/rev1ab-rx1) — 2026-12-18
+
+- Updated Normal and Standalone for REV1AB-compatible UV-K5 V1 digipeaters.
+- Raised the AX.25 receive limit from 92 to 160 bytes before FCS. Added space for the closing HDLC flag and separated the 169-byte TX queue.
+- Preserved frame checks, path and duplicate handling, RF registers and packed file sizes.
+- Matched 2,221 Dire Wolf events in post-demodulation ARM replay, up by 455. Physical RF verification is pending. See [results and limitations](./REV1AB-RX1/README.md).
+
 ## REV1U — 2026-09-25
 
 Field-tested firmware update for REV1U Normal and REV1U Standalone (release `rev1u`).
