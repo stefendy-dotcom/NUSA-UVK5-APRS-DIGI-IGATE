@@ -3,12 +3,12 @@
   "description": "Cumulative GitHub Release Asset download counts grouped by firmware family.",
   "counts": {
     "digi_normal": 43,
-    "digi_standalone": 55,
+    "digi_standalone": 56,
     "igate_normal": 13,
     "igate_standalone": 20,
     "esp32_igate": 9,
     "esp32c3_igate": 8,
     "gps_tracker": 4,
-    "total": 152
+    "total": 153
   }
 }
