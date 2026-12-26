@@ -2,13 +2,13 @@
   "repository": "stefendy-dotcom/NUSA-UVK5-APRS-DIGI-IGATE",
   "description": "Cumulative GitHub Release Asset download counts grouped by firmware family.",
   "counts": {
-    "digi_normal": 43,
-    "digi_standalone": 57,
+    "digi_normal": 44,
+    "digi_standalone": 58,
     "igate_normal": 13,
     "igate_standalone": 20,
     "esp32_igate": 9,
     "esp32c3_igate": 8,
     "gps_tracker": 4,
-    "total": 154
+    "total": 156
   }
 }
